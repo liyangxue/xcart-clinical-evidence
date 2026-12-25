@@ -1,0 +1,36 @@
+{
+  "author_commit": "aa33511d43601ddca949d66a7b6f12c573640610",
+  "author_protocol_deviations": [
+    "STRICT_FINITE_SINGLE_LETTER_OUTPUT_AND_16_TOKEN_CAP",
+    "EXPLICIT_FIXED_COMMON_SYSTEM_MESSAGE",
+    "CURRENT_VIEW_REFRESHED_IN_FIRST_RECORD_BLOCK_EACH_TURN",
+    "INVALID_RAW_PRESERVED_SEPARATELY_HISTORY_USES_FIXED_MARKER_NOT_RAW_PROSE"
+  ],
+  "calls_per_turn_condition": 1,
+  "context_limit": 32768,
+  "current_turn": "OFFICIAL_PINNED_MCQ_TEMPLATE_WITH_ALL_FIVE_PUBLIC_OPTIONS",
+  "gold_allowed_in_generation": false,
+  "history": "ALL_PAST_QUESTIONS_WITHOUT_OPTIONS_AND_OWN_SELECTED_LETTER_PLUS_EXACT_PUBLIC_CHOICE_TEXT",
+  "invalid_history_marker": "INVALID_OUTPUT",
+  "max_new_tokens": 16,
+  "models": [
+    "QWEN3_4B",
+    "LLAMA31_8B",
+    "MISTRAL7B",
+    "GRANITE8B"
+  ],
+  "native_output": "EXACT_SINGLE_UPPERCASE_LETTER_A_TO_E",
+  "reader_variants": [
+    "NATIVE_MCQ_V1"
+  ],
+  "record_context": "REPLACE_FIRST_USER_RECORD_BLOCK_WITH_CURRENT_TURN_VIEW_AT_EACH_TURN_NO_ACCUMULATION_OF_PREVIOUS_VIEWS",
+  "repair_retries": 0,
+  "retrieval_query": "FIRST_CONTENT_QUESTION_PLUS_CURRENT_QUESTION_PLUS_PAIRED_CONTENT_QUESTION_FOR_SOURCE_DEDUP_IN_ORDER_NO_OPTIONS_NO_ANSWERS",
+  "seed": 20261027,
+  "system_prompt": "config/SYSTEM.txt",
+  "temperature": 0,
+  "top_p": 1.0,
+  "training_steps": 0,
+  "version": "xcart_chatqa_native_mcq_multiturn_v1",
+  "wire_template": "config/MCQ_TEMPLATE.txt"
+}

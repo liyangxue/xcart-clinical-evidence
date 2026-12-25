@@ -1,0 +1,30 @@
+{
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "local_files_only": true,
+  "trust_remote_code": false,
+  "adapter": null,
+  "dtype": "float16",
+  "attention": "p2_sdpa_efficient_v1",
+  "attention_registration": "reader_match.efficient_attention:register",
+  "chat_template_kwargs": {},
+  "dependencies": {
+    "accelerate": "1.14.0",
+    "huggingface-hub": "0.36.2",
+    "jsonschema": "4.25.1",
+    "lm-format-enforcer": "0.11.3",
+    "numpy": "2.4.6",
+    "peft": "0.17.1",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.21.4",
+    "torch": "2.7.1+cu126",
+    "transformers": "4.55.4"
+  },
+  "cuda_runtime": "12.6",
+  "decoder_policy": {
+    "alphabet_policy": "ACTUAL_TOKENIZER_ALPHABET",
+    "force_json_field_order": false,
+    "max_consecutive_whitespaces": 12,
+    "max_json_array_length": 0
+  }
+}

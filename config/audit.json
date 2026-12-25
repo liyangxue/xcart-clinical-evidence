@@ -1,0 +1,18 @@
+{
+  "models": [
+    "QWEN3_4B",
+    "LLAMA31_8B"
+  ],
+  "rankers": [
+    "C",
+    "CR_RRF"
+  ],
+  "seed": "XCART-2026-11-12-fixed-parent-v1",
+  "strata_in_selection_order": [
+    "first_content_harm",
+    "joint_harm",
+    "joint_rescue",
+    "joint_both_correct",
+    "joint_both_wrong"
+  ]
+}

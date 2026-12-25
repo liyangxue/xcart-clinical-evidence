@@ -1,0 +1,431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P2 factorized interface foundation v0.1",
+  "$defs": {
+    "concept": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "value": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "polarity": {
+          "enum": [
+            "present",
+            "absent"
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "polarity"
+      ],
+      "additionalProperties": false
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "precision": {
+          "enum": [
+            "instant",
+            "day",
+            "month",
+            "year",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "precision"
+      ],
+      "additionalProperties": false
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/time"
+        },
+        "end": {
+          "$ref": "#/$defs/time"
+        },
+        "end_status": {
+          "enum": [
+            "bounded",
+            "open",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "end_status"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "object_description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_linkage": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "unresolved"
+          ]
+        },
+        "context": {
+          "enum": [
+            "recorded",
+            "planned",
+            "delivered",
+            "hypothetical"
+          ]
+        },
+        "reference_object_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "patient_id",
+        "object_id",
+        "object_description",
+        "object_linkage",
+        "context",
+        "reference_object_id"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source_unit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source_unit_id",
+        "start_char",
+        "end_char",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "query": {
+      "type": "object",
+      "properties": {
+        "query_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "dimension": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query_mode": {
+          "enum": [
+            "membership",
+            "documented_values"
+          ]
+        },
+        "requested_concept": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/concept"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_at": {
+          "$ref": "#/$defs/time"
+        },
+        "as_known_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "query_id",
+        "scope",
+        "dimension",
+        "query_mode",
+        "requested_concept",
+        "valid_at",
+        "as_known_at"
+      ],
+      "additionalProperties": false
+    },
+    "assertion": {
+      "type": "object",
+      "properties": {
+        "assertion_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "dimension": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        },
+        "certainty": {
+          "enum": [
+            "asserted",
+            "possible",
+            "conditional"
+          ]
+        },
+        "valid_interval": {
+          "$ref": "#/$defs/interval"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "assertion_id",
+        "scope",
+        "dimension",
+        "value",
+        "certainty",
+        "valid_interval",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "revision_event": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "kind": {
+          "enum": [
+            "correction",
+            "withdrawal",
+            "clinical_change",
+            "support",
+            "refinement",
+            "conflict",
+            "unclear"
+          ]
+        },
+        "target_assertion_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "replacement_assertion_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "target_resolution": {
+          "enum": [
+            "resolved",
+            "ambiguous",
+            "unresolved"
+          ]
+        },
+        "effective_time": {
+          "$ref": "#/$defs/time"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "event_id",
+        "scope",
+        "kind",
+        "target_assertion_ids",
+        "replacement_assertion_ids",
+        "target_resolution",
+        "effective_time",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "minLength": 1
+        },
+        "knowledge_state": {
+          "enum": [
+            "active_supported",
+            "unknown",
+            "uncertain",
+            "conflicted"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/value"
+          },
+          "uniqueItems": true
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/value"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "uniqueItems": true
+        },
+        "uncertainty_reason": {
+          "enum": [
+            null,
+            "missing_source",
+            "ambiguous_time",
+            "uncertain_coreference",
+            "conflicting_evidence",
+            "insufficient_context",
+            "withdrawn_without_replacement"
+          ]
+        }
+      },
+      "required": [
+        "dimension",
+        "knowledge_state",
+        "values",
+        "alternatives",
+        "uncertainty_reason"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "query_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "supporting_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "uniqueItems": true
+        },
+        "opposing_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "query_id",
+        "state",
+        "supporting_evidence",
+        "opposing_evidence"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

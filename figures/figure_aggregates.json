@@ -1,0 +1,270 @@
+{
+  "figure_s1_data": [
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Multilevel lexical",
+      "assembly": "Original",
+      "joint_correct": "742",
+      "fixed_pairs": "1465",
+      "joint_pct": "50.648464163822524"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Four-channel + local dependencies",
+      "assembly": "Common",
+      "joint_correct": "807",
+      "fixed_pairs": "1465",
+      "joint_pct": "55.08532423208191"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Hybrid",
+      "assembly": "Identity-aware",
+      "joint_correct": "804",
+      "fixed_pairs": "1465",
+      "joint_pct": "54.88054607508533"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Hybrid",
+      "assembly": "Complete-pool",
+      "joint_correct": "806",
+      "fixed_pairs": "1465",
+      "joint_pct": "55.01706484641638"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Hybrid–reranker",
+      "assembly": "Identity-aware",
+      "joint_correct": "763",
+      "fixed_pairs": "1465",
+      "joint_pct": "52.081911262798634"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Hybrid–reranker",
+      "assembly": "Complete-pool",
+      "joint_correct": "765",
+      "fixed_pairs": "1465",
+      "joint_pct": "52.218430034129696"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Lexical–hybrid",
+      "assembly": "Identity-aware",
+      "joint_correct": "746",
+      "fixed_pairs": "1465",
+      "joint_pct": "50.92150170648464"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Lexical–hybrid",
+      "assembly": "Complete-pool",
+      "joint_correct": "748",
+      "fixed_pairs": "1465",
+      "joint_pct": "51.0580204778157"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Four-channel",
+      "assembly": "Identity-aware",
+      "joint_correct": "781",
+      "fixed_pairs": "1465",
+      "joint_pct": "53.310580204778155"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Four-channel",
+      "assembly": "Complete-pool",
+      "joint_correct": "785",
+      "fixed_pairs": "1465",
+      "joint_pct": "53.58361774744027"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Hybrid–reranker",
+      "assembly": "Original",
+      "joint_correct": "683",
+      "fixed_pairs": "1465",
+      "joint_pct": "46.62116040955632"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Four-channel + local dependencies",
+      "assembly": "Common",
+      "joint_correct": "678",
+      "fixed_pairs": "1465",
+      "joint_pct": "46.279863481228666"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Hybrid",
+      "assembly": "Identity-aware",
+      "joint_correct": "655",
+      "fixed_pairs": "1465",
+      "joint_pct": "44.7098976109215"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Hybrid",
+      "assembly": "Complete-pool",
+      "joint_correct": "651",
+      "fixed_pairs": "1465",
+      "joint_pct": "44.436860068259385"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Hybrid–reranker",
+      "assembly": "Identity-aware",
+      "joint_correct": "674",
+      "fixed_pairs": "1465",
+      "joint_pct": "46.00682593856655"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Hybrid–reranker",
+      "assembly": "Complete-pool",
+      "joint_correct": "673",
+      "fixed_pairs": "1465",
+      "joint_pct": "45.93856655290102"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Lexical–hybrid",
+      "assembly": "Identity-aware",
+      "joint_correct": "650",
+      "fixed_pairs": "1465",
+      "joint_pct": "44.36860068259386"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Lexical–hybrid",
+      "assembly": "Complete-pool",
+      "joint_correct": "649",
+      "fixed_pairs": "1465",
+      "joint_pct": "44.30034129692833"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Four-channel",
+      "assembly": "Identity-aware",
+      "joint_correct": "668",
+      "fixed_pairs": "1465",
+      "joint_pct": "45.59726962457338"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Four-channel",
+      "assembly": "Complete-pool",
+      "joint_correct": "668",
+      "fixed_pairs": "1465",
+      "joint_pct": "45.59726962457338"
+    }
+  ],
+  "figure_s2_data": [
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Hybrid",
+      "reference_assembly": "Identity-aware",
+      "comparison_assembly": "Complete-pool",
+      "denominator": "1465",
+      "delta_pp": "0.13651877133105803",
+      "patient_cluster_95_low_pp": "-0.2787456445993031",
+      "patient_cluster_95_high_pp": "0.6122448979591837",
+      "fixed_correct_delta": "2",
+      "rescue": "6",
+      "harm": "4"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Hybrid–reranker",
+      "reference_assembly": "Identity-aware",
+      "comparison_assembly": "Complete-pool",
+      "denominator": "1465",
+      "delta_pp": "0.13651877133105803",
+      "patient_cluster_95_low_pp": "-0.33134526176275675",
+      "patient_cluster_95_high_pp": "0.6202618883528601",
+      "fixed_correct_delta": "2",
+      "rescue": "7",
+      "harm": "5"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Lexical–hybrid",
+      "reference_assembly": "Identity-aware",
+      "comparison_assembly": "Complete-pool",
+      "denominator": "1465",
+      "delta_pp": "0.13651877133105803",
+      "patient_cluster_95_low_pp": "-0.2795248078266946",
+      "patient_cluster_95_high_pp": "0.6151742993848257",
+      "fixed_correct_delta": "2",
+      "rescue": "7",
+      "harm": "5"
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "ranking": "Four-channel",
+      "reference_assembly": "Identity-aware",
+      "comparison_assembly": "Complete-pool",
+      "denominator": "1465",
+      "delta_pp": "0.27303754266211605",
+      "patient_cluster_95_low_pp": "-0.1352265043948614",
+      "patient_cluster_95_high_pp": "0.7037297677691766",
+      "fixed_correct_delta": "4",
+      "rescue": "9",
+      "harm": "5"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Hybrid",
+      "reference_assembly": "Identity-aware",
+      "comparison_assembly": "Complete-pool",
+      "denominator": "1465",
+      "delta_pp": "-0.27303754266211605",
+      "patient_cluster_95_low_pp": "-0.7107320540156361",
+      "patient_cluster_95_high_pp": "0.1342281879194631",
+      "fixed_correct_delta": "-4",
+      "rescue": "8",
+      "harm": "12"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Hybrid–reranker",
+      "reference_assembly": "Identity-aware",
+      "comparison_assembly": "Complete-pool",
+      "denominator": "1465",
+      "delta_pp": "-0.06825938566552901",
+      "patient_cluster_95_low_pp": "-0.5387205387205387",
+      "patient_cluster_95_high_pp": "0.3342245989304813",
+      "fixed_correct_delta": "-1",
+      "rescue": "8",
+      "harm": "9"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Lexical–hybrid",
+      "reference_assembly": "Identity-aware",
+      "comparison_assembly": "Complete-pool",
+      "denominator": "1465",
+      "delta_pp": "-0.06825938566552901",
+      "patient_cluster_95_low_pp": "-0.5532503457814661",
+      "patient_cluster_95_high_pp": "0.4101161995898838",
+      "fixed_correct_delta": "-1",
+      "rescue": "8",
+      "harm": "9"
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "ranking": "Four-channel",
+      "reference_assembly": "Identity-aware",
+      "comparison_assembly": "Complete-pool",
+      "denominator": "1465",
+      "delta_pp": "0.0",
+      "patient_cluster_95_low_pp": "-0.49857549857549854",
+      "patient_cluster_95_high_pp": "0.5521048999309869",
+      "fixed_correct_delta": "0",
+      "rescue": "11",
+      "harm": "11"
+    }
+  ]
+}

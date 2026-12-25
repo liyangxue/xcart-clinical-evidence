@@ -1,0 +1,82 @@
+{
+  "insurance_coverage": {
+    "label": "Coverage type",
+    "codes": [
+      "private",
+      "medicare",
+      "medicaid",
+      "other_named"
+    ],
+    "positive_coexistence": true,
+    "parents": {},
+    "scope": "Coverage entry or explicitly scoped coverage overview. Do not infer payer priority."
+  },
+  "any_insurance_coverage": {
+    "label": "Any active coverage",
+    "codes": [
+      "coverage"
+    ],
+    "positive_coexistence": false,
+    "parents": {},
+    "scope": "Any coverage at the specified time. A positive active coverage entry supports presence of some coverage. Absence requires explicit evidence of no active coverage, not missing documentation."
+  },
+  "treatment_goal": {
+    "label": "Documented treatment goal",
+    "codes": [
+      "curative",
+      "palliative",
+      "other_named"
+    ],
+    "positive_coexistence": false,
+    "parents": {},
+    "scope": "Specified treatment course and stated goal. Multiple goals require source context. Do not infer from timing or technique."
+  },
+  "treatment_relationship": {
+    "label": "Relationship to primary treatment",
+    "codes": [
+      "adjuvant",
+      "neoadjuvant",
+      "other_named"
+    ],
+    "positive_coexistence": false,
+    "parents": {},
+    "scope": "Specified treatment and its referenced primary treatment. Retain uncertainty if that reference is not established."
+  },
+  "radiation_beam": {
+    "label": "Radiation beam type",
+    "codes": [
+      "photons",
+      "protons",
+      "electrons",
+      "other_named"
+    ],
+    "positive_coexistence": false,
+    "parents": {},
+    "scope": "Specified course or plan component, with planned and delivered contexts kept separate."
+  },
+  "radiation_technique": {
+    "label": "Radiation delivery technique",
+    "codes": [
+      "imrt",
+      "fixed_field_imrt",
+      "vmat",
+      "conventional_3dcrt",
+      "other_named"
+    ],
+    "positive_coexistence": false,
+    "parents": {
+      "fixed_field_imrt": "imrt",
+      "vmat": "imrt"
+    },
+    "scope": "Specified course or plan component. Preserve broad IMRT and explicitly stated subtypes."
+  },
+  "sbrt": {
+    "label": "Explicit SBRT characterization",
+    "codes": [
+      "sbrt"
+    ],
+    "positive_coexistence": false,
+    "parents": {},
+    "scope": "Whether the specified treatment is explicitly characterized as SBRT. Absence of this wording is not a negative."
+  }
+}

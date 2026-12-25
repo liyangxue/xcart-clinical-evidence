@@ -1,0 +1,31 @@
+{
+  "C": "MEDCPT_MAX_CHUNK_PARENT_SCORE_RRF_BM25",
+  "D": "FULL_PLUS_THE_SAME_I_NAVIGATION",
+  "FULL": "ALL_ORIGINAL_NOTES",
+  "I": "BM25_SECTION_PLUS_LITERAL_HEADER_DATE_ANCHORS_PACK_WITH_NAVIGATION",
+  "L": "BM25_WHOLE_SECTION_PACK",
+  "M": "RRF_WHOLE_SECTION_AND_CHILD_SENTENCE_HITS_LIFTED_TO_COMPLETE_PARENT",
+  "R": "QWEN_RERANKER_MAX_SPAN_PARENT_SCORE",
+  "article_max_tokens": 512,
+  "aux_query_max_tokens": 512,
+  "bm25_b": 0.75,
+  "bm25_k1": 1.2,
+  "clinical_date_inference": false,
+  "date_mentions_role": "UNINTERPRETED_LITERAL",
+  "empty_or_oversize_parent": "REPORT_NO_SILENT_CROP_NO_GOLD_FALLBACK",
+  "header_exclude": [
+    "Admission ID",
+    "Chartdate"
+  ],
+  "header_regex": "(?m)^[A-Za-z][A-Za-z0-9 /()_-]{0,78}:[ \\t]*",
+  "metadata_date_role": "DOCUMENT_CHARTDATE_OR_STORETIME_ONLY",
+  "original_note_num_retained": true,
+  "reranker_max_input_tokens": 32768,
+  "rrf_k": 60,
+  "rrf_weights": [
+    1,
+    1
+  ],
+  "source_unit": "EXACT_CONTIGUOUS_SECTIONS_WITH_SOURCE_OFFSETS_AND_PRELUDE_FALLBACK_WHOLE_NOTE",
+  "version": "chatqa_seven_views_v1"
+}
